@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CPPT & Monitoring Infus – Deyval Sehat</title>
+<style>
+:root{--bg:#f6f8fa;--cd:#fff;--tx:#1e293b;--mu:#64748b;--bd:#e2e8f0;--pr:#0d9488;--ps:#ccfbf1;--pt:#115e59;--wa:#fef3c7;--wt:#92400e;--da:#fee2e2;--dt:#b91c1c;--gy:#f1f5f9;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--cd:#1e293b;--tx:#e2e8f0;--mu:#94a3b8;--bd:#334155;--ps:#134e4a;--pt:#99f6e4;--wa:#451a03;--wt:#fcd34d;--da:#450a0a;--dt:#fca5a5;--gy:#273449;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--cd);border-bottom:1px solid var(--bd);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+h1{font-size:16px;margin:0}.sub{font-size:12px;color:var(--mu)}
+.wrap{max-width:1200px;margin:0 auto;padding:16px;display:grid;grid-template-columns:360px 1fr;gap:16px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.btn{border:0;background:var(--pr);color:#fff;padding:8px 14px;border-radius:10px;font-weight:600;cursor:pointer;font-size:13px}
+.btn.g{background:var(--gy);color:var(--tx);border:1px solid var(--bd)}.btn.d{background:#334155}.btn.sm{padding:5px 10px;font-size:12px}
+input,select,textarea{width:100%;border:1px solid var(--bd);background:var(--bg);border-radius:9px;padding:8px 10px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--pr)}
+label{display:block;font-size:12px;color:var(--mu);font-weight:600}label input,label select{margin-top:3px;font-weight:400;color:var(--tx)}
+.row{display:grid;gap:10px;margin-bottom:10px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:1fr 1fr 1fr}.c4{grid-template-columns:repeat(4,1fr)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--gy);border-radius:10px;padding:3px;margin:10px 0}
+.tabs button{border:0;background:none;padding:7px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;color:var(--mu)}.tabs button.on{background:var(--cd);color:var(--tx)}
+.pc{border:1px solid var(--bd);background:var(--cd);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}.pc.on{border-color:var(--pr);box-shadow:0 0 0 1px var(--pr)}
+.bd{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--ps);color:var(--pt);white-space:nowrap}.b-wa{background:var(--wa);color:var(--wt)}.b-da{background:var(--da);color:var(--dt)}.b-mu{background:var(--gy);color:var(--mu)}
+.fl{display:flex;justify-content:space-between;align-items:center;gap:8px}.wr{flex-wrap:wrap}
+.en{border-left:3px solid var(--pr);background:var(--bg);border-radius:0 10px 10px 0;padding:8px 12px;margin-bottom:10px}.en.dr{border-color:#7c3aed}
+.en p{margin:2px 0;font-size:13px}.en b{display:inline-block;width:18px;color:var(--pr)}
+.inf{background:var(--ps);color:var(--pt);border-radius:12px;padding:12px;margin:12px 0}
+.mu{color:var(--mu)}.empty{text-align:center;color:var(--mu);padding:40px 10px}
+#md{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+#md form{background:var(--cd);border-radius:16px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:18px}
+#md h3{margin:0 0 12px}.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--tx);font-weight:400;margin-bottom:8px}.chk input{width:auto;margin-top:3px}
+#ts{position:fixed;bottom:16px;right:16px;background:#0f172a;color:#fff;padding:10px 14px;border-radius:10px;display:none;z-index:60}
+.lg{max-width:380px;margin:12vh auto;padding:0 16px}
+</style>
+</head>
+<body>
+<div id="app"></div><div id="md"></div><div id="ts"></div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbzOfwD7Mq4S21fdFZ6GO59gokzVvmPU55I_PXBnaOnGrDgVlqmqzadTRyGnzwwJFZEY/exec';
+const DPJP='dr. Mochamad Deya Najmuddin, MARS';
+const USERS=[{n:DPJP,r:'Dokter'},{n:'Akun Bidan / Perawat',r:'Bidan'}];
+const STAFF=['Bidan Hj. Dewi Mulyati, S.ST','Bidan Yeni Suryani','Bidan Juanda','Bidan Citra'];
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const E=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fD=i=>new Date(i+'T00:00').toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'});
+const fT=t=>new Date(t).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim();
+const today=iso(new Date());
+let me=null,sel=null,db={patients:[]},loaded=false,busy=false,F={mode:'day',day:today,month:today.slice(0,7),year:new Date().getFullYear(),tab:'active',q:''};
+try{const u=sessionStorage.getItem('dv_user');me=sessionStorage.getItem('dv_token')?(USERS.find(x=>x.n===u)||null):null}catch(e){}
+const tok=()=>{try{return sessionStorage.getItem('dv_token')}catch(e){return null}};
+async function api(b){
+const r=await fetch(API,{method:'POST',body:JSON.stringify(Object.assign({t:tok()},b))});
+const j=await r.json();
+if(j.err==='auth'){toast('Sesi habis, silakan masuk lagi');logout();throw new Error('auth')}
+return j}
+async function refresh(silent){
+try{const r=await api({a:'list'});
+if(r.ok){db.patients=r.data;loaded=true;if(me&&$('pl'))show()}
+else if(!silent)toast(r.msg||'Gagal memuat data')}
+catch(e){if(!silent&&e.message!=='auth')toast('Gagal memuat data. Cek koneksi internet.')}}
+async function save(p){
+if(busy)return false;busy=true;toast('Menyimpan...');
+try{const r=await api({a:'save',p});
+if(r.ok){const i=db.patients.findIndex(x=>x.id===p.id);if(i>=0)db.patients[i]=r.p;else db.patients.unshift(r.p);return true}
+toast(r.msg||'Gagal menyimpan');await refresh(true);return false}
+catch(e){if(e.message!=='auth')toast('Gagal terhubung ke server. Data belum tersimpan, coba lagi.');return false}
+finally{busy=false}}
+const cl=id=>JSON.parse(JSON.stringify(db.patients.find(x=>x.id===id)));
+async function exportXls(){
+let f='',t='';const m=F.mode;
+if(m==='day'){f=t=F.day}else if(m==='month'){f=F.month+'-01';t=F.month+'-31'}else if(m==='year'){f=F.year+'-01-01';t=F.year+'-12-31'}
+toast('Menyiapkan file Excel... (10-20 detik)');
+try{const r=await api({a:'export',from:f,to:t});
+if(!r.ok){toast(r.msg||'Gagal export');return}
+const b=atob(r.b64),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=r.name;document.body.appendChild(a);a.click();a.remove();toast('Excel terunduh')}
+catch(e){if(e.message!=='auth')toast('Gagal export Excel')}}
+function toast(m){const t=$('ts');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2800)}
+const dur=p=>Math.round(p.vol*p.set/p.tpm);
+function rem(p){if(p.status==='waiting')return{t:'Belum dipasang',c:'b-wa'};if(p.status==='completed')return{t:'Selesai',c:'b-mu'};
+const m=Math.ceil((p.dur*60000-(Date.now()-p.start))/60000);if(m<=0)return{t:'Kolf habis!',c:'b-da'};if(m<=30)return{t:'Sisa '+m+' mnt',c:'b-da'};return{t:'Sisa '+Math.floor(m/60)+'j '+m%60+'m',c:''}}
+function render(){if(!me){$('app').innerHTML=`<div class="lg"><div class="card"><h1>Deyval Sehat</h1><p class="sub">CPPT & Monitoring Infus Rawat Jalan</p><form onsubmit="return login(event)"><label>Nama petugas<select id="lu">${USERS.map(u=>`<option>${E(u.n)}</option>`).join('')}</select></label><br><label>Password<input id="lp" type="password" required autocomplete="current-password"></label><br><button class="btn" style="width:100%">Masuk</button></form></div></div>`;return}
+$('app').innerHTML=`<header><div><h1>CPPT & Monitoring Infus · Deyval Sehat</h1><div class="sub">Masuk sebagai ${E(me.n)} (${me.r})</div></div><div class="fl"><button class="btn" onclick="openNew()">+ Pasien Baru</button>${me.r==='Dokter'?'<button class="btn g" onclick="exportXls()">Unduh Excel</button>':''}<button class="btn g" onclick="logout()">Keluar</button></div></header>
+<div class="wrap"><aside><div class="card">
+<div class="row c2" style="margin:0 0 10px"><label>Lihat per<select id="fm" onchange="F.mode=this.value;fUI();show()"><option value="day">Tanggal</option><option value="month">Bulan</option><option value="year">Tahun</option><option value="all">Semua</option></select></label>
+<div id="fi"></div></div>
+<input id="fq" placeholder="Cari nama / No. RM" oninput="F.q=this.value;show()" value="${E(F.q)}">
+<div class="fl" style="margin-top:10px"><span id="fl" class="sub"></span><span id="fc" class="bd"></span></div></div>
+<div class="tabs"><button id="t1" onclick="F.tab='active';show()"></button><button id="t2" onclick="F.tab='completed';show()"></button></div>
+<div id="pl"></div></aside><section id="dt" class="card"></section></div>`;
+$('fm').value=F.mode;fUI();show()}
+function fUI(){const m=F.mode;let h='';if(m==='day')h=`<div class="fl" style="margin-top:17px;gap:4px"><button class="btn g sm" onclick="stepDay(-1)">‹</button><input type="date" id="fv" value="${F.day}" onchange="F.day=this.value||today;show()"><button class="btn g sm" onclick="stepDay(1)">›</button></div>`;
+else if(m==='month')h=`<label><input type="month" id="fv" value="${F.month}" onchange="F.month=this.value||today.slice(0,7);show()"></label>`;
+else if(m==='year'){let o='';for(let y=2025;y<=new Date().getFullYear()+5;y++)o+=`<option ${y==F.year?'selected':''}>${y}</option>`;h=`<label><select id="fv" onchange="F.year=+this.value;show()">${o}</select></label>`}
+$('fi').innerHTML=h}
+function stepDay(n){const d=new Date(F.day+'T00:00');d.setDate(d.getDate()+n);F.day=iso(d);$('fv').value=F.day;show()}
+function goVisit(id){const p=db.patients.find(x=>x.id===id);F.q='';F.mode='day';F.day=p.date;F.tab=p.status==='completed'?'completed':'active';sel=id;render()}
+function inP(p){const m=F.mode;if(m==='day')return p.date===F.day;if(m==='month')return p.date.slice(0,7)===F.month;if(m==='year')return p.date.slice(0,4)===String(F.year);return true}
+function show(){const q=F.q.toLowerCase(),L=db.patients.filter(p=>q?(p.nama+p.rm).toLowerCase().includes(q):inP(p));
+const A=L.filter(p=>p.status!=='completed'),D=L.filter(p=>p.status==='completed'),list=F.tab==='active'?A:D;
+$('fl').textContent=q?'Hasil cari (semua periode)':F.mode==='all'?'Semua periode':F.mode==='day'?fD(F.day):F.mode==='month'?new Date(F.month+'-01T00:00').toLocaleDateString('id-ID',{month:'long',year:'numeric'}):'Tahun '+F.year;
+$('fc').textContent=L.length+' pasien';$('t1').textContent='Sedang Observasi ('+A.length+')';$('t2').textContent='Sudah Pulang ('+D.length+')';
+$('t1').className=F.tab==='active'?'on':'';$('t2').className=F.tab==='completed'?'on':'';
+if(!list.find(p=>p.id===sel))sel=list.length?list[0].id:null;
+$('pl').innerHTML=list.length?list.map(p=>{const r=rem(p);return`<div class="pc ${p.id===sel?'on':''}" onclick="sel='${p.id}';show()"><div class="fl"><b>${E(p.nama)}</b><span class="bd ${r.c}" data-r="${p.id}">${r.t}</span></div><div class="sub">${E(p.bed)} · ${E(p.rm)} · ${fD(p.date)}</div></div>`}).join(''):'<div class="empty">'+(loaded?'Tidak ada pasien pada periode ini.':'Memuat data…')+'</div>';
+detail()}
+function detail(){const p=db.patients.find(x=>x.id===sel),w=$('dt');if(!p){w.innerHTML='<div class="empty">Pilih pasien atau tambah pasien baru.</div>';return}
+const r=rem(p),al=!/^tidak/i.test(p.alergi),bid=me.r==='Bidan';
+let inf=`<div class="inf"><div class="fl wr"><div><b>${E(p.cairan)} ${p.vol} ml</b> · set ${p.set} · ${p.tpm} TPM · Kolf #${p.kolf}</div><span class="bd ${r.c}" data-r="${p.id}" style="background:var(--cd)">${r.t}</span></div>`;
+if(p.status!=='waiting')inf+=`<div class="sub" style="color:inherit">Vena ${E(p.vena)} · ${E(p.abo)} · kolf mulai ${fT(p.start||p.end)}</div>`;else inf+=`<div class="sub" style="color:inherit">Estimasi 1 kolf habis: ${Math.floor(dur(p)/60)} jam ${dur(p)%60} menit</div>`;inf+='</div>';
+let ob=(p.obat&&p.obat.length)?`<div class="sub" style="margin-bottom:10px"><b>Obat injeksi:</b> ${p.obat.map(o=>E(o.n)+' ('+fT(o.ts)+')').join(' · ')}</div>`:'';const hv=db.patients.filter(x=>x.rm===p.rm&&x.id!==p.id).sort((a,b)=>b.date.localeCompare(a.date));const hist=hv.length?`<details style="margin-bottom:12px"><summary class="sub" style="cursor:pointer;font-weight:600">Riwayat kunjungan sebelumnya (${hv.length})</summary>${hv.map(x=>`<div class="pc" onclick="goVisit('${x.id}')"><b>${fD(x.date)}</b> · ${E(x.dx||'-')}</div>`).join('')}</details>`:'';let bt='';if(p.status==='waiting')bt+=`<button class="btn" onclick="openPasang('${p.id}')">Verifikasi & Pasang Infus</button>`;
+if(p.status!=='completed')bt+=`<button class="btn g" onclick="openSoap('${p.id}')">+ Catatan CPPT</button>`;
+if(p.status!=='completed')bt+=me.r==='Dokter'?`<button class="btn d" onclick="openPulang('${p.id}')">${p.status==='running'?'Lepas Infus & Pulangkan':'Pulangkan Tanpa Infus'}</button>`:'<span class="bd b-mu">Pemulangan oleh dokter</span>';
+w.innerHTML=`<div class="fl wr"><div><h2 style="margin:0;font-size:18px">${E(p.nama)}</h2><div class="sub">${p.umur} thn · ${p.bb} kg · ${E(p.rm)} · ${E(p.bed)} · ${fD(p.date)}</div></div><span class="bd ${al?'b-da':''}">Alergi: ${E(p.alergi)}</span></div><div class="sub">DPJP: ${E(DPJP)}</div>${inf}<div class="fl wr" style="justify-content:flex-start;margin-bottom:14px">${bt}${p.status==='completed'?'<span class="bd b-mu">CPPT terkunci</span>':''}</div>${ob}${hist}<h3 style="margin:0 0 8px;font-size:14px">Catatan Perkembangan Terintegrasi</h3>`+
+p.cppt.map(c=>`<div class="en ${c.role==='Dokter'?'dr':''}"><div class="fl"><b style="width:auto;color:inherit">${E(c.ppa)}</b><span class="sub">${fD(iso(new Date(c.ts)))} · ${fT(c.ts)} · ${c.role}</span></div><p><b>S</b>${E(c.s)}</p><p><b>O</b>${E(c.o)}</p><p><b>A</b>${E(c.a)}</p><p><b>P</b>${E(c.p)}</p></div>`).join('')}
+setInterval(()=>{document.querySelectorAll('[data-r]').forEach(e=>{const p=db.patients.find(x=>x.id===e.dataset.r);if(p){const r=rem(p);e.textContent=r.t;e.className='bd '+r.c;if(e.style.background)e.className+=' '}})},1000);
+async function login(e){e.preventDefault();const u=USERS.find(x=>x.n===v('lu')),b=e.target.querySelector('button');b.disabled=true;toast('Memeriksa...');
+try{const r=await api({a:'login',role:u.r,pw:$('lp').value});
+if(r.ok){me=u;try{sessionStorage.setItem('dv_user',u.n);sessionStorage.setItem('dv_token',r.token)}catch(x){}loaded=false;render();refresh();return false}
+toast(r.msg||'Password salah')}catch(x){toast('Gagal terhubung ke server')}
+b.disabled=false;return false}
+function logout(){me=null;db.patients=[];loaded=false;try{sessionStorage.removeItem('dv_user');sessionStorage.removeItem('dv_token')}catch(e){}closeM();render()}
+function M(t,b,fn,ok){$('md').innerHTML=`<form onsubmit="return ${fn}(event)"><h3>${t}</h3>${b}<div class="fl" style="justify-content:flex-end;margin-top:14px"><button type="button" class="btn g" onclick="closeM()">Batal</button><button class="btn">${ok}</button></div></form>`;$('md').style.display='flex'}
+function closeM(){$('md').style.display='none'}
+const I=(id,l,ph,x)=>`<label>${l}<input id="${id}" placeholder="${ph||''}" ${x||''}></label>`;
+const VT=(pf,req)=>`<div class="row c4">${I(pf+'td','TD','110/70',req)}${I(pf+'nd','Nadi (x/m)','82','type="number" '+req)}${I(pf+'rr','RR (x/m)','20','type="number" '+req)}${I(pf+'sh','Suhu (°C)','36.8','type="number" step="0.1" '+req)}</div>`;
+const vt=pf=>[v(pf+'td')&&'TD '+v(pf+'td'),v(pf+'nd')&&'N '+v(pf+'nd')+'x/mnt',v(pf+'rr')&&'RR '+v(pf+'rr')+'x/mnt',v(pf+'sh')&&'S '+v(pf+'sh')+'°C'].filter(Boolean).join(', ');
+const ppaName=()=>me.r==='Dokter'?DPJP:v('pp');
+const ppaSel=()=>me.r==='Dokter'?`<div class="sub" style="margin-bottom:10px">Petugas: <b>${E(DPJP)}</b></div>`:`<label>Petugas (bidan / perawat) *<select id="pp" required><option value="">– pilih petugas –</option>${STAFF.map(s=>`<option>${E(s)}</option>`).join('')}</select></label><br>`;
+const obRows=id=>`<div id="${id}"><input class="ob" placeholder="Nama obat, dosis, rute (mis. Ondansetron 4 mg IV)" style="margin-bottom:6px"></div><button type="button" class="btn g sm" onclick="addOb('${id}')">+ Tambah obat</button>`;
+function addOb(id){const i=document.createElement('input');i.className='ob';i.placeholder='Obat berikutnya';i.style.marginBottom='6px';$(id).appendChild(i);i.focus()}
+const getOb=id=>[...document.querySelectorAll('#'+id+' .ob')].map(x=>x.value.trim()).filter(Boolean);
+const uniq=()=>{const m={};db.patients.forEach(p=>{if(!m[p.rm]||p.date>m[p.rm].date)m[p.rm]=p});return Object.values(m)};
+const oldList=()=>uniq().map(p=>`<option value="${E(p.nama)} · ${E(p.rm)}">`).join('');
+function pickOld(){const s=v('nl'),p=uniq().find(x=>x.nama+' · '+x.rm===s);if(!p){$('nh').textContent='';return}$('nr').value=p.rm;$('nn').value=p.nama;$('nu').value=p.umur;$('nw').value=p.bb;$('na').value=p.alergi;const h=db.patients.filter(x=>x.rm===p.rm).sort((a,b)=>b.date.localeCompare(a.date)).map(x=>fD(x.date)+' ('+(x.dx||'-')+')');$('nh').textContent='EMR ditemukan, '+h.length+' kunjungan sebelumnya: '+h.join('; ')+'. Identitas terisi otomatis; isi keluhan & kondisi awal untuk kunjungan baru ini.'}
+function add(p,s,o,a,pl,ob){const ppa=ppaName();(ob||[]).forEach(n=>{(p.obat=p.obat||[]).push({n,ts:Date.now(),ppa})});p.cppt.push({ts:Date.now(),ppa,role:me.r,s,o,a,p:pl+((ob&&ob.length)?(/[.!]$/.test(pl)?' ':'. ')+'Obat injeksi: '+ob.join('; ')+'.':'')})}
+function openNew(){M('Registrasi Pasien & Order Infus',`${ppaSel()}<label>Pasien lama? Cari nama / No. RM (EMR otomatis terhubung)<input id="nl" list="dl" placeholder="Ketik nama, mis. Yohana" oninput="pickOld()" autocomplete="off"></label><datalist id="dl">${oldList()}</datalist><div id="nh" class="sub" style="margin:6px 0 10px"></div><div class="row c3"><label>Bed<select id="nb"><option>Bed Observasi 1</option><option>Bed Observasi 2</option><option>Bed Observasi 3</option><option>Bed Observasi 4</option></select></label>${I('nr','No. RM *','RM-00125','required')}${I('nn','Nama pasien *','','required')}</div>
+<div class="row c3">${I('nu','Umur (thn) *','','type="number" required')}${I('nw','BB (kg) *','','type="number" required')}${I('na','Alergi *','','required value="TIDAK ADA"')}</div>${VT('n','required')}
+${I('ns','Keluhan utama (S) *','Muntah 4x sejak pagi, lemas','required')}<div class="row c2" style="margin-top:10px">${I('ng','Diagnosis kerja (A) *','GEA + dehidrasi ringan (A09)','required')}<div><div class="sub" style="font-weight:600;margin-bottom:4px">Obat injeksi / drip (bisa lebih dari satu)</div>${obRows('nob')}</div></div>
+<div class="inf"><div class="row c3" style="margin:0"><label>Cairan<select id="nc"><option>Ringer Laktat (RL)</option><option>NaCl 0,9%</option><option>Dextrose 5%</option><option>Asering</option></select></label><label>Volume & set<select id="nv"><option value="500|20">500 ml (Makro 20)</option><option value="500|60">500 ml (Mikro 60)</option><option value="100|20">100 ml (Makro 20)</option></select></label>${I('nt','TPM','','type="number" min="1" max="150" required value="20"')}</div></div>`,'saveNew','Simpan');}
+async function saveNew(e){e.preventDefault();const[vol,set]=v('nv').split('|').map(Number),p={id:'P'+Date.now(),date:iso(new Date()),bed:v('nb'),rm:v('nr'),nama:v('nn'),umur:+v('nu'),bb:+v('nw'),alergi:v('na'),cairan:v('nc'),vol,set,tpm:+v('nt'),kolf:1,status:'waiting',vena:'',abo:'',start:null,dur:0,cppt:[],dx:v('ng'),obat:[]};
+add(p,v('ns'),vt('n')+'. Alergi: '+p.alergi+'.',v('ng'),'Order DPJP: infus '+p.cairan+' '+vol+' ml, '+p.tpm+' TPM.',getOb('nob'));
+if(!await save(p))return false;sel=p.id;F.mode='day';F.day=p.date;F.tab='active';closeM();render();toast('Pasien & CPPT awal tersimpan');return false}
+function openPasang(id){M('Verifikasi 6 Benar & Mulai Infus',`${ppaSel()}<label class="chk"><input type="checkbox" required><span><b>Benar pasien & alergi:</b> identitas cocok, aman dari riwayat alergi.</span></label><label class="chk"><input type="checkbox" required><span><b>Benar cairan, dosis & TPM</b> sesuai order dokter.</span></label><label class="chk"><input type="checkbox" required><span><b>Informed consent</b> pasien/keluarga sudah setuju.</span></label><div class="row c2">${I('pv','Lokasi vena *','Metacarpal Sinistra','required')}<label>Abocath<select id="pa"><option>20G (Pink)</option><option>22G (Biru)</option><option>24G (Kuning)</option></select></label></div>`,'x','Catat & Mulai Timer');$('md').querySelector('form').onsubmit=ev=>savePasang(ev,id)}
+async function savePasang(e,id){e.preventDefault();const p=cl(id);p.vena=v('pv');p.abo=v('pa');p.status='running';p.start=Date.now();p.dur=dur(p);
+add(p,'Pasien/keluarga setuju tindakan pemasangan infus.','Verifikasi 6 Benar lengkap. Terpasang IV Cath '+p.abo+' di '+p.vena+', aliran lancar. Kolf #1 '+p.cairan+' '+p.vol+' ml ('+p.tpm+' TPM).','Akses IV terpasang baik, terapi cairan berjalan.','Observasi tetesan dan keluhan berkala.');if(!await save(p))return false;closeM();show();toast('Infus dimulai, timer berjalan');return false}
+function openSoap(id){const p=db.patients.find(x=>x.id===id),k=p.status==='running';M('Tambah Catatan CPPT · '+me.r,`${ppaSel()}${I('ss','S – Keluhan pasien *','Mual berkurang, tidak nyeri di tangan','required')}<div style="margin:10px 0"><div class="sub" style="font-weight:600;margin-bottom:4px">O – Tanda vital (opsional)</div>${VT('s','')}${I('so','O – Pemeriksaan / tetesan & area tusukan *','Tetesan lancar, area tusukan tidak bengkak','required')}</div>
+<div class="row c2">${I('sa','A – Asesmen (terisi otomatis, boleh diubah) *','','required value="'+E(p.dx||'')+'"')}${I('sp','P – Plan *','','required value="'+(me.r==='Dokter'?'':'Lanjutkan observasi')+'"')}</div><div style="margin-bottom:10px"><div class="sub" style="font-weight:600;margin-bottom:4px">Obat injeksi diberikan (opsional, bisa lebih dari satu)</div>${obRows('sob')}</div>${k?`<label class="chk"><input type="checkbox" id="sk"><span>Ganti kolf baru (reset timer, kolf #${p.kolf+1})</span></label>`:''}`,'x','Simpan');$('md').querySelector('form').onsubmit=ev=>saveSoap(ev,id)}
+async function saveSoap(e,id){e.preventDefault();const p=cl(id);let pl=v('sp');
+if($('sk')&&$('sk').checked){p.kolf++;p.start=Date.now();p.dur=dur(p);pl+='. Ganti kolf baru #'+p.kolf+' ('+p.cairan+' '+p.vol+' ml, '+p.tpm+' TPM).'}
+p.dx=v('sa');add(p,v('ss'),(vt('s')?vt('s')+'. ':'')+v('so'),v('sa'),pl,getOb('sob'));if(!await save(p))return false;closeM();show();toast('Catatan tersimpan');return false}
+function openPulang(id){const w=db.patients.find(x=>x.id===id).status==='waiting';M(w?'Evaluasi Akhir & Pulangkan':'Evaluasi Akhir & Lepas Infus',`${VT('o','required')}${I('op','Plan / obat & edukasi pulang *','','required value="Obat pulang diberikan, edukasi tanda bahaya & kontrol ulang"')}<label class="chk" style="margin-top:10px"><input type="checkbox" required><span>${w?'Infus tidak jadi dipasang, pasien stabil untuk pulang.':'Abocath tercabut utuh, luka tusukan ditutup kasa steril tanpa perdarahan, pasien stabil untuk pulang.'}</span></label>`,'x','Selesaikan & Kunci CPPT');$('md').querySelector('form').onsubmit=ev=>savePulang(ev,id)}
+async function savePulang(e,id){e.preventDefault();if(me.r!=='Dokter'){toast('Pemulangan hanya oleh dokter');return false}const p=cl(id),w=p.status==='waiting';p.status='completed';p.end=Date.now();
+add(p,'Pasien merasa membaik, siap pulang.',vt('o')+(w?'. Infus tidak jadi dipasang.':'. IV Cath dilepas utuh, luka ditutup kasa steril.'),'Kondisi membaik, stabil untuk rawat jalan.',v('op'));if(!await save(p))return false;closeM();F.tab='completed';show();toast('Pasien dipulangkan, CPPT terkunci');return false}
+render();if(me)refresh();
+setInterval(()=>{if(me&&!busy&&$('md').style.display!=='flex')refresh(true)},30000);
+</script>
+</body>
+</html>
